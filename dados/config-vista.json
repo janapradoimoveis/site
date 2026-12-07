@@ -1,0 +1,32 @@
+{
+  "_leia": "Preencha 'url' e 'chave' quando a Gralha liberar a API do Vista. Com 'chave' vazia, o site usa só os imóveis de dados/meus-imoveis.json. NUNCA publique este arquivo com a chave preenchida: na hospedagem a chave vai como segredo (VISTA_CHAVE).",
+  "url": "",
+  "chave": "",
+  "por_pagina": 50,
+  "pausa_segundos": 0.3,
+  "filtro": { "ExibirNoSite": "Sim", "Status": ["Venda", "Venda e Aluguel"] },
+  "campos": {
+    "ref": "Codigo",
+    "tipo": "Categoria",
+    "bairro": "Bairro",
+    "cidade": "Cidade",
+    "uf": "UF",
+    "emp": "Empreendimento",
+    "preco": "ValorVenda",
+    "dorm": "Dormitorios",
+    "suites": "Suites",
+    "vagas": "Vagas",
+    "area": "AreaPrivativa",
+    "area_total": "AreaTotal",
+    "banheiros": "BanheiroSocialQtd",
+    "condominio": "ValorCondominio",
+    "iptu": "ValorIptu",
+    "descricao": "DescricaoWeb",
+    "lancamento": "Lancamento",
+    "atualizado": "DataHoraAtualizacao",
+    "capa": "FotoDestaque",
+    "corretor": "CodigoCorretor"
+  },
+  "meu_codigo_corretor": "",
+  "destaques_na_inicial": 40
+}
