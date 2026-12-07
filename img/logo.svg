@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-label="Jana Prado Imóveis">
+  <title>Jana Prado Imóveis</title>
+  <g fill="none" stroke="#C9A25E" stroke-linecap="round" stroke-linejoin="round">
+    <!-- telhado -->
+    <path d="M96 62 L150 18 L204 62" stroke-width="3"/>
+    <path d="M118 46 L150 20" stroke-width="1.2" opacity=".55"/>
+    <!-- haste compartilhada J + P -->
+    <path d="M150 44 V112 Q150 132 130 132 Q116 132 111 120" stroke-width="3.2"/>
+    <!-- bojo do P -->
+    <path d="M150 44 H170 Q192 44 192 66 Q192 88 170 88 H150" stroke-width="3.2"/>
+    <!-- serifa do J -->
+    <path d="M138 44 H150" stroke-width="3.2"/>
+  </g>
+  <text x="150" y="172" text-anchor="middle" fill="#F4EFE6" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="5" font-weight="500">JANA PRADO</text>
+  <line x1="62" y1="186" x2="122" y2="186" stroke="#C9A25E" stroke-width="1"/>
+  <text x="150" y="191" text-anchor="middle" fill="#C9A25E" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" letter-spacing="6">IMÓVEIS</text>
+  <line x1="178" y1="186" x2="238" y2="186" stroke="#C9A25E" stroke-width="1"/>
+</svg>
