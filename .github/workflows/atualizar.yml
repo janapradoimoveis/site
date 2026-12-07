@@ -1,0 +1,57 @@
+# Atualiza o site todo dia com os imóveis do Vista e publica no GitHub Pages.
+# Segredos necessários (Settings → Secrets and variables → Actions):
+#   VISTA_CHAVE = chave da API do Vista (liberada pela Gralha)
+#   VISTA_URL   = endereço da API (ex.: https://gralhaim-rest.vistahost.com.br)
+name: Atualizar imóveis e publicar
+
+on:
+  schedule:
+    - cron: "0 6 * * *"    # todo dia às 03:00 (horário de Brasília)
+  workflow_dispatch:        # botão "Run workflow" para atualizar na hora
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Ler o Vista e montar as páginas
+        env:
+          VISTA_CHAVE: ${{ secrets.VISTA_CHAVE }}
+          VISTA_URL: ${{ secrets.VISTA_URL }}
+          LANG: C.UTF-8
+        run: ruby -E UTF-8 atualizar.rb
+
+      - name: Guardar as mudanças
+        run: |
+          git config user.name "atualizador"
+          git config user.email "atualizador@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Imóveis atualizados em $(date +'%d/%m/%Y')"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
