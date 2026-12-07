@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.janapradoimoveis.com.br/sitemap.xml

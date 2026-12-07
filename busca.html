@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscar imóveis à venda em Florianópolis e região | Jana Prado Imóveis</title>
+<meta name="description" content="Busque apartamentos, casas, coberturas e terrenos à venda em Florianópolis e região por cidade, bairro, preço, quartos e vagas. Corretora Jana Prado, Gralha Imóveis.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.janapradoimoveis.com.br/busca.html">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+<div id="cab"></div>
+
+<section class="page-hero" style="padding-bottom:80px">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Início</a> › Buscar imóveis</p>
+    <p class="eyebrow">Pauta Gralha Imóveis</p>
+    <h1>Encontre seu imóvel</h1>
+    <p id="sub">Use os filtros para achar o imóvel ideal.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <form class="filtros" id="f" onsubmit="return false">
+    <label>Cidade<select id="cidade"><option value="">Todas</option></select></label>
+    <label>Bairro<select id="bairro"><option value="">Todos</option></select></label>
+    <label>Tipo<select id="tipo"><option value="">Todos</option></select></label>
+    <label>Código<input id="cod" inputmode="numeric" placeholder="Ex.: 45445"></label>
+    <label>Preço mínimo<select id="min"><option value="">Sem mínimo</option></select></label>
+    <label>Preço máximo<select id="max"><option value="">Sem máximo</option></select></label>
+    <label>Quartos<select id="quartos"><option value="">Qualquer</option><option value="1">1 ou mais</option><option value="2">2 ou mais</option><option value="3">3 ou mais</option><option value="4">4 ou mais</option></select></label>
+    <label>Ordenar<select id="ordem"><option value="maior">Maior preço</option><option value="menor">Menor preço</option><option value="area">Maior área</option><option value="m2">Menor preço por m²</option></select></label>
+  </form>
+
+  <div class="barra">
+    <p class="count" id="count">Carregando imóveis…</p>
+    <button class="limpar" id="limpar" type="button">Limpar filtros</button>
+  </div>
+  <div class="grid-cards" id="grid"></div>
+  <div class="mais"><button class="btn g" id="mais" type="button" hidden>Carregar mais imóveis</button></div>
+</main>
+
+<div id="rod"></div>
+<script src="js/paginas.js"></script>
+<script>
+(async function () {
+  const POR_VEZ = 24;
+  const $ = id => document.getElementById(id);
+  const brl = v => v > 0 ? v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2 }) : "Consulte";
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const ico = {
+    bed: '<svg viewBox="0 0 24 24"><path d="M3 18V7M3 13h18v5M21 13a3 3 0 00-3-3H10v3"/><circle cx="6.5" cy="10.5" r="1.5"/></svg>',
+    car: '<svg viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M7 16v2M17 16v2"/><circle cx="8" cy="13" r=".8"/><circle cx="16" cy="13" r=".8"/></svg>',
+    area: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M4 9h16M9 4v16"/></svg>'
+  };
+  let L = [];
+  try { L = await (await fetch("dados/busca.json", { cache: "no-cache" })).json(); }
+  catch (e) { $("count").textContent = "Não foi possível carregar os imóveis agora. Tente de novo em instantes."; return; }
+
+  const conta = (arr, k) => { const m = {}; arr.forEach(p => { m[p[k]] = (m[p[k]] || 0) + 1; }); return Object.keys(m).sort((a, b) => m[b] - m[a] || a.localeCompare(b)); };
+  conta(L, "c").forEach(c => $("cidade").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
+  conta(L, "t").forEach(t => $("tipo").insertAdjacentHTML("beforeend", `<option>${esc(t)}</option>`));
+  const faixas = [200e3, 300e3, 400e3, 500e3, 600e3, 700e3, 800e3, 1e6, 1.2e6, 1.5e6, 2e6, 2.5e6, 3e6, 4e6, 5e6, 7e6, 10e6];
+  const fx = v => v >= 1e6 ? `R$ ${(v / 1e6).toLocaleString("pt-BR")} mi` : `R$ ${v / 1e3} mil`;
+  faixas.forEach(v => { $("min").insertAdjacentHTML("beforeend", `<option value="${v}">${fx(v)}</option>`); $("max").insertAdjacentHTML("beforeend", `<option value="${v}">${fx(v)}</option>`); });
+
+  function bairros() {
+    const c = $("cidade").value, atual = $("bairro").value;
+    const lista = [...new Set(L.filter(p => !c || p.c === c).map(p => p.b))].sort((a, b) => a.localeCompare(b));
+    $("bairro").innerHTML = '<option value="">Todos</option>' + lista.map(b => `<option${b === atual ? " selected" : ""}>${esc(b)}</option>`).join("");
+  }
+
+  // Lê os filtros da URL (ex.: busca.html?cidade=Florianópolis&bairro=Trindade&tipo=Apartamento)
+  const q = new URLSearchParams(location.search);
+  const ids = ["cidade", "tipo", "cod", "min", "max", "quartos", "ordem"];
+  ids.forEach(k => { if (q.get(k)) $(k).value = q.get(k); });
+  bairros();
+  if (q.get("bairro")) $("bairro").value = q.get("bairro");
+
+  let res = [], mostrados = 0;
+  const card = p => `<a class="card" href="${esc(p.u)}">
+      <img src="${esc(p.f)}" alt="${esc(p.t)} à venda em ${esc(p.b)}, ${esc(p.c)}" loading="lazy">
+      <span class="tag l">${p.l ? "Lançamento" : "Venda"}</span><span class="tag r">Cód: ${esc(p.r)}</span>
+      <div class="info"><h3>${esc(p.t)}${p.e ? " · " + esc(p.e) : ""}</h3><p class="loc">${esc(p.c)} — ${esc(p.b)}</p>
+        <div class="feats">${p.q ? `<span>${ico.bed}${p.q} quarto${p.q > 1 ? "s" : ""}</span>` : ""}${p.v ? `<span>${ico.car}${p.v} vaga${p.v > 1 ? "s" : ""}</span>` : ""}${p.a ? `<span>${ico.area}${p.a.toLocaleString("pt-BR", { minimumFractionDigits: 2 })} m²</span>` : ""}</div>
+        <div class="price"><small>VENDA</small><b>${brl(p.p)}</b></div></div></a>`;
+
+  function filtra() {
+    const f = { c: $("cidade").value, b: $("bairro").value, t: $("tipo").value, cod: $("cod").value.trim(), min: +$("min").value || 0, max: +$("max").value || 0, q: +$("quartos").value || 0 };
+    res = L.filter(p => (!f.c || p.c === f.c) && (!f.b || p.b === f.b) && (!f.t || p.t === f.t) && (!f.cod || String(p.r).includes(f.cod)) &&
+      (!f.min || p.p >= f.min) && (!f.max || (p.p > 0 && p.p <= f.max)) && (!f.q || p.q >= f.q));
+    const o = $("ordem").value;
+    const pm2 = p => p.a > 0 && p.p > 0 ? p.p / p.a : Infinity;
+    res.sort(o === "menor" ? (a, b) => (a.p || Infinity) - (b.p || Infinity) : o === "area" ? (a, b) => b.a - a.a : o === "m2" ? (a, b) => pm2(a) - pm2(b) : (a, b) => b.p - a.p);
+    // URL compartilhável
+    const u = new URLSearchParams();
+    ids.concat("bairro").forEach(k => { const v = $(k).value; if (v && !(k === "ordem" && v === "maior")) u.set(k, v); });
+    history.replaceState(null, "", u.toString() ? "?" + u : location.pathname);
+    const onde = f.b ? ` em ${f.b}` : f.c ? ` em ${f.c}` : "";
+    $("count").innerHTML = `<b>${res.length.toLocaleString("pt-BR")}</b> ${res.length === 1 ? "imóvel encontrado" : "imóveis encontrados"}${esc(onde)}`;
+    document.title = `${f.t ? f.t + "s" : "Imóveis"} à venda${onde || " em Florianópolis e região"} | Jana Prado Imóveis`;
+    mostrados = 0; $("grid").innerHTML = ""; mais();
+    if (!res.length) {
+      const pedido = `Olá, Jana! Procuro ${f.t || "imóvel"}${onde}${f.q ? `, ${f.q}+ quartos` : ""}${f.max ? `, até ${fx(f.max)}` : ""}. Pode me ajudar?`;
+      $("grid").innerHTML = `<div class="vazio"><p>Nenhum imóvel com esses filtros agora.</p><p style="margin-top:14px"><a class="btn w" target="_blank" rel="noopener" href="https://wa.me/5549991544122?text=${encodeURIComponent(pedido)}">Me avise quando aparecer</a></p></div>`;
+    }
+  }
+  function mais() {
+    $("grid").insertAdjacentHTML("beforeend", res.slice(mostrados, mostrados + POR_VEZ).map(card).join(""));
+    mostrados = Math.min(res.length, mostrados + POR_VEZ);
+    $("mais").hidden = mostrados >= res.length;
+    $("mais").textContent = `Carregar mais imóveis (${(res.length - mostrados).toLocaleString("pt-BR")} restantes)`;
+  }
+  $("mais").onclick = mais;
+  $("cidade").onchange = () => { $("bairro").value = ""; bairros(); filtra(); };
+  ["bairro", "tipo", "min", "max", "quartos", "ordem"].forEach(k => $(k).onchange = filtra);
+  let tm; $("cod").oninput = () => { clearTimeout(tm); tm = setTimeout(filtra, 250); };
+  $("limpar").onclick = () => { ids.concat("bairro").forEach(k => $(k).value = k === "ordem" ? "maior" : ""); bairros(); filtra(); };
+  $("sub").textContent = `${L.length.toLocaleString("pt-BR")} imóveis à venda em ${conta(L, "c").length} cidades. Use os filtros para achar o ideal.`;
+  filtra();
+})();
+</script>
+</body>
+</html>
