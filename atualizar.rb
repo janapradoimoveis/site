@@ -245,7 +245,7 @@ def head(titulo, desc, url, img, extra = "")
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/paginas.css">
   H
 end
@@ -370,7 +370,7 @@ paginas_b.each do |(bairro, cidade), ps|
     </head>
     <body>
     <div id="cab"></div>
-    <section class="page-hero bairro-hero" style="background-image:linear-gradient(90deg,rgba(13,27,42,.94),rgba(13,27,42,.72)),url('#{h(ps.first['capa'])}')">
+    <section class="page-hero bairro-hero" style="background-image:linear-gradient(90deg,rgba(19,59,89,.94),rgba(19,59,89,.72)),url('#{h(ps.first['capa'])}')">
       <div class="wrap">
         <p class="crumbs"><a href="index.html">Início</a> › <a href="bairros.html">Bairros</a> › #{h(bairro)}</p>
         <p class="eyebrow">#{h(cidade)} · SC</p>

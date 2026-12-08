@@ -27,6 +27,7 @@
   "image": "https://www.janapradoimoveis.com.br/img/imoveis/45972.jpg",
   "telephone": "+55 49 99154-4122",
   "email": "janaina.prado@gralhavendas.com.br",
+  "sameAs": ["https://www.instagram.com/janainapradocorretoradeimoveis/"],
   "areaServed": ["Florianópolis", "São José", "Palhoça", "Balneário Camboriú"],
   "parentOrganization": { "@type": "RealEstateAgent", "name": "Gralha Imóveis", "url": "https://www.gralhaimoveis.com.br" },
   "address": { "@type": "PostalAddress", "addressLocality": "Florianópolis", "addressRegion": "SC", "addressCountry": "BR" }
@@ -35,12 +36,12 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0D1B2A; --navy-2:#13263A; --gold:#C9A25E; --gold-2:#B98A41;
+  --navy:#133B59; --navy-2:#0B2740; --gold:#3F9AA0; --gold-2:#2F858B; --aqua:#85CED1;
   --cream:#F4EFE6; --paper:#F3F4F6; --ink:#1B1B1B; --muted:#6B7280;
-  --radius:14px; --shadow:0 10px 30px rgba(13,27,42,.18);
+  --radius:14px; --shadow:0 10px 30px rgba(19,59,89,.18);
   --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
   --text:"EB Garamond", Georgia, serif;
 }
@@ -67,13 +68,13 @@ nav.menu a:hover::after{transform:scaleX(1)}
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:150px 0 90px;color:var(--cream);overflow:hidden}
 .hero-bg{position:absolute;inset:0;background:url("img/imoveis/45972.jpg") center/cover no-repeat;transform:scale(1.06);animation:slowzoom 18s ease-out forwards}
 @keyframes slowzoom{to{transform:scale(1)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(13,27,42,.94) 0%,rgba(13,27,42,.78) 45%,rgba(13,27,42,.35) 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(19,59,89,.94) 0%,rgba(19,59,89,.78) 45%,rgba(19,59,89,.35) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .eyebrow{font-family:var(--serif);letter-spacing:.28em;text-transform:uppercase;font-size:14px;color:var(--gold)}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,6.4vw,88px);line-height:1.04;max-width:760px;margin:18px 0 22px}
 .hero h1 em{color:var(--gold);font-style:italic}
 .hero p.lead{font-size:21px;max-width:560px;color:#E6E0D4;margin-bottom:38px}
-.search{display:grid;grid-template-columns:repeat(3,1fr) auto;background:rgba(13,27,42,.86);border:1px solid rgba(201,162,94,.35);border-radius:6px;max-width:960px;backdrop-filter:blur(6px)}
+.search{display:grid;grid-template-columns:repeat(3,1fr) auto;background:rgba(19,59,89,.86);border:1px solid rgba(133,206,209,.35);border-radius:6px;max-width:960px;backdrop-filter:blur(6px)}
 .search label{display:flex;flex-direction:column;padding:16px 22px;border-right:1px solid rgba(255,255,255,.08)}
 .search label span{font-family:var(--serif);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#B9B3A8}
 .search select{background:transparent;border:0;color:var(--cream);font-family:var(--text);font-size:18px;padding-top:4px;outline:none;appearance:none;cursor:pointer}
@@ -94,7 +95,7 @@ section{padding:90px 0}
 .carousel{position:relative}
 .track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*28px)/4);gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 4px 18px}
 .track::-webkit-scrollbar{display:none}
-.arrow{position:absolute;top:44%;width:48px;height:48px;border-radius:50%;border:1px solid rgba(201,162,94,.6);background:rgba(13,27,42,.85);color:var(--gold);font-size:22px;z-index:3;display:grid;place-items:center;transition:background .2s}
+.arrow{position:absolute;top:44%;width:48px;height:48px;border-radius:50%;border:1px solid rgba(133,206,209,.6);background:rgba(19,59,89,.85);color:var(--gold);font-size:22px;z-index:3;display:grid;place-items:center;transition:background .2s}
 .arrow:hover{background:var(--gold);color:var(--navy)}
 .arrow.prev{left:-22px}.arrow.next{right:-22px}
 .dots{display:flex;justify-content:center;gap:10px;margin-top:22px}
@@ -135,7 +136,7 @@ section{padding:90px 0}
 .about h3{font-family:var(--serif);font-weight:500;font-size:26px;margin:28px 0 12px}
 .about p{color:#333;margin-bottom:14px}
 .portrait{position:relative;border-radius:6px;overflow:hidden;box-shadow:var(--shadow);background:var(--navy)}
-.portrait .ph{aspect-ratio:4/5;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#1E3550,var(--navy))}
+.portrait .ph{aspect-ratio:4/5;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#1D4C70,var(--navy))}
 .portrait .ph img{width:78%}
 .portrait .nums{background:var(--navy);color:var(--cream);padding:26px 22px;text-align:center}
 .portrait .nums h4{font-family:var(--serif);font-weight:500;font-size:24px;display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:14px}
@@ -146,7 +147,7 @@ section{padding:90px 0}
 
 /* ---------- Diferenciais ---------- */
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.pillar{border:1px solid rgba(201,162,94,.3);border-radius:var(--radius);padding:34px 30px;transition:transform .3s,border-color .3s}
+.pillar{border:1px solid rgba(133,206,209,.3);border-radius:var(--radius);padding:34px 30px;transition:transform .3s,border-color .3s}
 .pillar:hover{transform:translateY(-4px);border-color:var(--gold)}
 .pillar .ic{width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;margin-bottom:18px}
 .pillar .ic svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.5}
@@ -174,6 +175,25 @@ footer{background:var(--navy);color:#B9B3A8;padding:50px 0 34px}
 footer .row1{display:flex;justify-content:space-between;align-items:center;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1);gap:20px;flex-wrap:wrap}
 footer .row1 img{height:96px}
 footer nav{display:flex;gap:34px;font-family:var(--serif);font-size:18px;color:var(--cream)}
+footer nav a.ig svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;vertical-align:-4px}
+footer nav a.ig:hover{color:var(--gold)}
+.logo{display:inline-flex;align-items:center;gap:14px;color:var(--cream);line-height:1}
+.logo .simb{width:52px;height:52px;color:var(--aqua);flex:none}
+.logo b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:24px;letter-spacing:.2em;white-space:nowrap}
+.logo small{display:flex;align-items:center;gap:9px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:11.5px;letter-spacing:.42em;color:var(--aqua);margin-top:8px}
+.logo small::before,.logo small::after{content:"";flex:1;height:1px;background:currentColor;opacity:.7}
+.logo.v{flex-direction:column;text-align:center;gap:12px}
+.logo.v .simb{width:78px;height:78px}
+.logo.v b{font-size:30px}
+.portrait .ph .logo.v .simb{width:120px;height:120px}
+.portrait .ph .logo.v b{font-size:36px}
+.portrait .ph .logo.v small{font-size:14px}
+.hero .eyebrow,.hero h1 em,.hero-stats div b,.portrait .nums b,.arrow{color:var(--aqua)}
+nav.menu a::after{background:var(--aqua)}
+footer nav a:hover,footer .legal a:hover,footer nav a.ig:hover{color:var(--aqua)}
+.btn-gold{background:var(--aqua)!important;color:var(--navy)!important}
+.btn-gold:hover{background:#A9DEE0!important}
+@media(max-width:760px){.logo .simb{width:40px;height:40px}.logo b{font-size:17px;letter-spacing:.16em}.logo small{font-size:10px}.logo.v b{font-size:24px}}
 footer .legal{margin-top:24px;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 /* ---------- WhatsApp flutuante ---------- */
@@ -188,7 +208,7 @@ footer .legal{margin-top:24px;font-size:14px;display:flex;justify-content:space-
 .sheet{background:#fff;border-radius:16px;overflow:hidden;max-width:1020px;width:100%;max-height:92vh;display:grid;grid-template-columns:1.25fr 1fr;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .sheet .pic{position:relative;min-height:420px;background:#111}
 .sheet .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:rgba(13,27,42,.7);color:#fff;font-size:24px}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:rgba(19,59,89,.7);color:#fff;font-size:24px}
 .gnav:hover{background:var(--gold-2)}
 .gnav.p{left:12px}.gnav.n{right:12px}
 .gcount{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(0,0,0,.6);color:#fff;font-size:14px;padding:3px 10px;border-radius:20px}
@@ -241,7 +261,7 @@ footer .legal{margin-top:24px;font-size:14px;display:flex;justify-content:space-
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Jana Prado Imóveis — início"><img src="img/logo.svg" alt="Jana Prado Imóveis"></a>
+    <a class="brand" href="#inicio" aria-label="Jana Prado Imóveis — início"><span class="logo"><svg class="simb" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 86V44a21 21 0 0 1 42 0v42" stroke-width="2.6"/><path d="M34 86V44a16 16 0 0 1 32 0v42" stroke-width="1.1"/><path d="M34 44h32" stroke-width="1.2"/><path d="M45 44a5 5 0 0 1 10 0" stroke-width="1.1"/><path d="M54.3 41.5l9.6-5.5M52.5 39.7l5.5-9.6M50 39V28M47.5 39.7l-5.5-9.6M45.7 41.5l-9.6-5.5" stroke-width="1"/><path d="M34 65h32" stroke-width="1.1"/><path d="M43 65a7 7 0 0 1 14 0" stroke-width="1.4"/><path d="M36 71.5q5-3 10 0t10 0 10 0M34 78q5-3 10 0t10 0 10 0" stroke-width="1.3"/><path d="M24 86h52" stroke-width="1.9"/><path d="M28 90.5h44" stroke-width="1"/></svg><span class="lg-t"><b>JANA PRADO</b><small>IMÓVEIS</small></span></span></a>
     <nav class="menu" id="menu">
       <a href="#imoveis">Comprar</a>
       <a href="#oportunidades">Oportunidades</a>
@@ -344,10 +364,10 @@ footer .legal{margin-top:24px;font-size:14px;display:flex;justify-content:space-
       <p>Antes de indicar um imóvel, analiso localização, liquidez, potencial de valorização e custo de manutenção. Quero que você compre bem hoje e esteja tranquilo daqui a dez anos.</p>
       <h3>A força da Gralha ao seu lado</h3>
       <p>Com mais de 20 anos de mercado na Grande Florianópolis, a Gralha Imóveis dá estrutura jurídica, financiamento e segurança para cada negociação. Eu cuido da parte mais importante: você.</p>
-      <p style="margin-top:22px"><a class="btn-gold" style="display:inline-block;padding:14px 30px" href="#contato">Fale comigo</a></p>
+      <p style="margin-top:22px"><a class="btn-gold" style="display:inline-block;padding:14px 30px" href="#contato">Fale comigo</a> <a style="display:inline-block;padding:13px 26px;margin-left:10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold-2);font-family:var(--serif);font-size:18px" href="https://www.instagram.com/janainapradocorretoradeimoveis/" target="_blank" rel="noopener">Me siga no Instagram</a></p>
     </div>
     <div class="portrait">
-      <div class="ph"><img src="img/logo.svg" alt="Jana Prado Imóveis"></div>
+      <div class="ph"><span class="logo v"><svg class="simb" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 86V44a21 21 0 0 1 42 0v42" stroke-width="2.6"/><path d="M34 86V44a16 16 0 0 1 32 0v42" stroke-width="1.1"/><path d="M34 44h32" stroke-width="1.2"/><path d="M45 44a5 5 0 0 1 10 0" stroke-width="1.1"/><path d="M54.3 41.5l9.6-5.5M52.5 39.7l5.5-9.6M50 39V28M47.5 39.7l-5.5-9.6M45.7 41.5l-9.6-5.5" stroke-width="1"/><path d="M34 65h32" stroke-width="1.1"/><path d="M43 65a7 7 0 0 1 14 0" stroke-width="1.4"/><path d="M36 71.5q5-3 10 0t10 0 10 0M34 78q5-3 10 0t10 0 10 0" stroke-width="1.3"/><path d="M24 86h52" stroke-width="1.9"/><path d="M28 90.5h44" stroke-width="1"/></svg><span class="lg-t"><b>JANA PRADO</b><small>IMÓVEIS</small></span></span></div>
       <div class="nums">
         <h4>Meu portfólio hoje</h4>
         <div class="row">
@@ -384,6 +404,7 @@ footer .legal{margin-top:24px;font-size:14px;display:flex;justify-content:space-
       <ul class="contact-list">
         <li><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg><a id="c-wa" href="#">WhatsApp</a></li>
         <li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a id="c-mail" href="#">E-mail</a></li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><a href="https://www.instagram.com/janainapradocorretoradeimoveis/" target="_blank" rel="noopener">@janainapradocorretoradeimoveis</a></li>
         <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Gralha Imóveis · Trindade, Florianópolis/SC</span></li>
       </ul>
     </div>
@@ -408,8 +429,8 @@ footer .legal{margin-top:24px;font-size:14px;display:flex;justify-content:space-
 <footer>
   <div class="wrap">
     <div class="row1">
-      <img src="img/logo.svg" alt="Jana Prado Imóveis">
-      <nav><a href="#imoveis">Comprar</a><a href="bairros.html">Bairros</a><a href="blog.html">Blog</a><a href="#sobre">Sobre Jana Prado</a><a href="#contato">Contato</a></nav>
+      <span class="logo v"><svg class="simb" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 86V44a21 21 0 0 1 42 0v42" stroke-width="2.6"/><path d="M34 86V44a16 16 0 0 1 32 0v42" stroke-width="1.1"/><path d="M34 44h32" stroke-width="1.2"/><path d="M45 44a5 5 0 0 1 10 0" stroke-width="1.1"/><path d="M54.3 41.5l9.6-5.5M52.5 39.7l5.5-9.6M50 39V28M47.5 39.7l-5.5-9.6M45.7 41.5l-9.6-5.5" stroke-width="1"/><path d="M34 65h32" stroke-width="1.1"/><path d="M43 65a7 7 0 0 1 14 0" stroke-width="1.4"/><path d="M36 71.5q5-3 10 0t10 0 10 0M34 78q5-3 10 0t10 0 10 0" stroke-width="1.3"/><path d="M24 86h52" stroke-width="1.9"/><path d="M28 90.5h44" stroke-width="1"/></svg><span class="lg-t"><b>JANA PRADO</b><small>IMÓVEIS</small></span></span>
+      <nav><a href="#imoveis">Comprar</a><a href="bairros.html">Bairros</a><a href="blog.html">Blog</a><a href="#sobre">Sobre Jana Prado</a><a href="#contato">Contato</a><a class="ig" href="https://www.instagram.com/janainapradocorretoradeimoveis/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a></nav>
     </div>
     <div class="legal">
       <span>© <span id="yr"></span> Jana Prado Imóveis · Corretora de Imóveis · Gralha Imóveis<span id="creci-foot"></span></span>
