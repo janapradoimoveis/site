@@ -3,7 +3,8 @@
 const CONFIG = {
   whatsapp: "5549991544122",
   email: "janaina.prado@gralhavendas.com.br",
-  creci: "CRECI-SC 77213-F"
+  creci: "CRECI-SC 77213-F",
+  instagram: "https://www.instagram.com/janainapradocorretoradeimoveis/"
 };
 const waLink = txt => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
 const aqui = location.pathname.split("/").pop() || "index.html";
@@ -11,7 +12,7 @@ const aqui = location.pathname.split("/").pop() || "index.html";
 document.getElementById("cab").outerHTML = `
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Jana Prado Imóveis — início"><img src="img/logo.svg" alt="Jana Prado Imóveis"></a>
+    <a class="brand" href="index.html" aria-label="Jana Prado Imóveis — início"><span class="logo"><svg class="simb" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 86V44a21 21 0 0 1 42 0v42" stroke-width="2.6"/><path d="M34 86V44a16 16 0 0 1 32 0v42" stroke-width="1.1"/><path d="M34 44h32" stroke-width="1.2"/><path d="M45 44a5 5 0 0 1 10 0" stroke-width="1.1"/><path d="M54.3 41.5l9.6-5.5M52.5 39.7l5.5-9.6M50 39V28M47.5 39.7l-5.5-9.6M45.7 41.5l-9.6-5.5" stroke-width="1"/><path d="M34 65h32" stroke-width="1.1"/><path d="M43 65a7 7 0 0 1 14 0" stroke-width="1.4"/><path d="M36 71.5q5-3 10 0t10 0 10 0M34 78q5-3 10 0t10 0 10 0" stroke-width="1.3"/><path d="M24 86h52" stroke-width="1.9"/><path d="M28 90.5h44" stroke-width="1"/></svg><span class="lg-t"><b>JANA PRADO</b><small>IMÓVEIS</small></span></span></a>
     <nav class="menu" id="menu">
       <a href="index.html#imoveis">Comprar</a>
       <a href="index.html#oportunidades">Oportunidades</a>
@@ -29,8 +30,8 @@ document.getElementById("rod").outerHTML = `
 <footer>
   <div class="wrap">
     <div class="row1">
-      <a href="index.html"><img src="img/logo.svg" alt="Jana Prado Imóveis"></a>
-      <nav><a href="index.html#imoveis">Comprar</a><a href="bairros.html">Bairros</a><a href="blog.html">Blog</a><a href="index.html#sobre">Sobre Jana Prado</a><a href="index.html#contato">Contato</a></nav>
+      <a href="index.html"><span class="logo v"><svg class="simb" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M29 86V44a21 21 0 0 1 42 0v42" stroke-width="2.6"/><path d="M34 86V44a16 16 0 0 1 32 0v42" stroke-width="1.1"/><path d="M34 44h32" stroke-width="1.2"/><path d="M45 44a5 5 0 0 1 10 0" stroke-width="1.1"/><path d="M54.3 41.5l9.6-5.5M52.5 39.7l5.5-9.6M50 39V28M47.5 39.7l-5.5-9.6M45.7 41.5l-9.6-5.5" stroke-width="1"/><path d="M34 65h32" stroke-width="1.1"/><path d="M43 65a7 7 0 0 1 14 0" stroke-width="1.4"/><path d="M36 71.5q5-3 10 0t10 0 10 0M34 78q5-3 10 0t10 0 10 0" stroke-width="1.3"/><path d="M24 86h52" stroke-width="1.9"/><path d="M28 90.5h44" stroke-width="1"/></svg><span class="lg-t"><b>JANA PRADO</b><small>IMÓVEIS</small></span></span></a>
+      <nav><a href="index.html#imoveis">Comprar</a><a href="bairros.html">Bairros</a><a href="blog.html">Blog</a><a href="index.html#sobre">Sobre Jana Prado</a><a href="index.html#contato">Contato</a><a class="ig" href="${CONFIG.instagram}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a></nav>
     </div>
     <div class="legal">
       <span>© ${new Date().getFullYear()} Jana Prado Imóveis · Corretora de Imóveis · Gralha Imóveis · ${CONFIG.creci}</span>
@@ -55,5 +56,6 @@ document.querySelectorAll("[data-info]").forEach(el => {
   const k = el.dataset.info;
   if (k === "email") el.innerHTML = `<a href="mailto:${CONFIG.email}">${CONFIG.email}</a>`;
   if (k === "creci") el.textContent = CONFIG.creci;
+  if (k === "insta") el.innerHTML = `<a href="${CONFIG.instagram}" target="_blank" rel="noopener">@janainapradocorretoradeimoveis</a>`;
   if (k === "whats") el.innerHTML = `<a href="${waLink("Olá, Jana!")}" target="_blank" rel="noopener">(49) 99154-4122</a>`;
 });
