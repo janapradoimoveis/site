@@ -1,7 +1,8 @@
 # encoding: utf-8
 # =====================================================================
 #  ATUALIZADOR DO SITE JANA PRADO IMÓVEIS
-#  Lê os imóveis (do Vista, quando houver chave; senão, de dados/meus-imoveis.json)
+#  Lê os imóveis (do Vista, se houver chave; senão, do site público da Gralha;
+#  com --local, só de dados/meus-imoveis.json)
 #  e monta o site: página de cada imóvel, busca, bairros, página inicial e sitemap.
 #
 #  Rodar:  cd ~/Documents/"Jana Prado Imóveis"/site && LANG=en_US.UTF-8 /usr/bin/ruby -E UTF-8 atualizar.rb
@@ -170,8 +171,167 @@ def carregar_vista
 end
 
 def carregar_local
-  log "Sem chave do Vista: usando dados/meus-imoveis.json"
+  log "Usando só dados/meus-imoveis.json"
   JSON.parse(File.read("dados/meus-imoveis.json", encoding: "UTF-8"))
+end
+
+# ---------------------------------------------------------------- fonte: site público da Gralha
+# Orientação da TI da Gralha (dez/2026): sem API do Vista; o site lê a pauta do site público da Gralha.
+# Lê o sitemap.xml deles e baixa só as páginas de imóvel novas ou alteradas (pela data lastmod),
+# devagar, e guarda tudo em dados/cache-gralha.json. Respeita o robots.txt (não acessa /api, /painel).
+GRALHA = "https://www.gralhaimoveis.com.br"
+GRALHA_UA = "JanaPradoImoveis-atualizador/1.0 (+https://www.janapradoimoveis.com.br)"
+GRALHA_PAUSA = (ENV["GRALHA_PAUSA"] || "1.0").to_f      # segundos entre páginas
+GRALHA_MAX = (ENV["GRALHA_MAX"] || "2500").to_i        # no máximo N páginas novas por rodada
+GRALHA_MINUTOS = (ENV["GRALHA_MINUTOS"] || "150").to_f # e no máximo N minutos baixando
+
+def gralha_get(url)
+  uri = URI(url)
+  tentativa = 0
+  begin
+    tentativa += 1
+    req = Net::HTTP::Get.new(uri)
+    req["User-Agent"] = GRALHA_UA
+    req["Accept"] = "text/html,application/xml"
+    res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 20, read_timeout: 60) { |x| x.request(req) }
+    return nil if %w[404 410].include?(res.code)
+    raise "HTTP #{res.code}" unless res.code == "200"
+    res.body.force_encoding("UTF-8")
+  rescue StandardError => e
+    raise e if tentativa >= 3
+    sleep 5 * tentativa
+    retry
+  end
+end
+
+def gralha_maior(v)
+  a = v.is_a?(Array) ? v : [v]
+  a.map { |x| num(x) }.max.to_f
+end
+
+def gralha_ler_imovel(html, ref)
+  flight = html.scan(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/m).map { |x| JSON.parse("[#{x[0]}]")[0] }.join
+  # o registro completo do imóvel é o maior objeto com este código que tem bairro e finalidade
+  inicios = []
+  pos = 0
+  while (k = flight.index("{\"codigo\":\"#{ref}\"", pos))
+    inicios << k
+    pos = k + 1
+  end
+  pos = 0
+  while (k = flight.index('"imovel":{', pos))
+    inicios << k + 9
+    pos = k + 1
+  end
+  o = nil
+  inicios.each do |k|
+    cand = gralha_objeto(flight, k)
+    next unless cand && cand["codigo"].to_s == ref && cand["bairro"] && cand["finalidade"]
+    o = cand if o.nil? || cand.size > o.size
+  end
+  return nil unless o
+  gralha_montar(o, flight)
+end
+
+def gralha_objeto(flight, k)
+  prof = 0
+  fim = nil
+  em_txt = false
+  esc = false
+  i = k
+  while i < flight.size
+    c = flight[i]
+    if em_txt
+      if esc then esc = false
+      elsif c == "\\" then esc = true
+      elsif c == '"' then em_txt = false
+      end
+    elsif c == '"' then em_txt = true
+    elsif c == "{" then prof += 1
+    elsif c == "}"
+      prof -= 1
+      if prof.zero? then fim = i; break end
+    end
+    i += 1
+  end
+  return nil unless fim
+  JSON.parse(flight[k..fim])
+rescue JSON::ParserError
+  nil
+end
+
+def gralha_montar(o, flight)
+  fotos = flight.scan(/"fotos":(\[[^\]]*\])/).map { |x| JSON.parse(x[0]) rescue [] }.max_by(&:size) || []
+  fotos = fotos.map { |f| f.to_s.start_with?("http") ? f : GRALHA + f }.uniq
+  area = o["area"].is_a?(Hash) ? (o["area"]["ate"] || o["area"]["de"]) : o["area"]
+  {
+    "ref" => (o["vistaCodigo"] || o["codigo"]).to_s, "tipo" => o["tipo"].to_s.strip, "bairro" => o["bairro"].to_s.strip,
+    "cidade" => o["cidade"].to_s.strip, "emp" => o["condominioNome"].to_s.strip, "preco" => num(o["preco"] || o["precoDe"] || o["precoMin"]),
+    "dorm" => gralha_maior(o["quartos"]).to_i, "suites" => gralha_maior(o["suites"]).to_i, "vagas" => gralha_maior(o["vagas"]).to_i,
+    "area" => num(area), "area_total" => num(o["areaTotal"]), "banheiros" => gralha_maior(o["banheiros"]).to_i,
+    "condominio" => num(o["condominio"]), "iptu" => num(o["iptu"]),
+    "descricao" => (o["descricao"].is_a?(Array) ? o["descricao"].join("\n") : o["descricao"].to_s).strip,
+    "finalidade" => o["finalidade"].to_s, "status" => o["status"].to_s,
+    "fotos" => fotos.map { |f| { "g" => f, "p" => f } }
+  }
+end
+
+def carregar_gralha
+  log "Lendo a pauta do site da Gralha (#{GRALHA})..."
+  xml = gralha_get("#{GRALHA}/sitemap.xml")
+  abort "PARADO: não consegui ler o sitemap da Gralha. O site não foi alterado." if xml.nil?
+  mapa = {}
+  xml.scan(%r{<url>(.*?)</url>}m).each do |(u)|
+    loc = u[%r{<loc>\s*([^<]+?)\s*</loc>}, 1].to_s
+    next unless loc.include?("/imovel/")
+    mapa[loc] = u[%r{<lastmod>\s*([^<]+?)\s*</lastmod>}, 1].to_s
+  end
+  abort "PARADO: o sitemap da Gralha veio sem imóveis. O site não foi alterado." if mapa.size < 50
+  cache_arq = ENV["GRALHA_CACHE"] || "dados/cache-gralha.json"
+  cache = File.exist?(cache_arq) ? JSON.parse(File.read(cache_arq, encoding: "UTF-8")) : {}
+  cache.select! { |k, _| mapa.key?(k) }
+  pend = mapa.reject { |loc, lm| cache[loc] && cache[loc]["lastmod"] == lm }.keys
+  pend = pend.sort_by { |loc| cache[loc] ? 1 : 0 } # novos primeiro
+  log "#{mapa.size} imóveis no sitemap; #{pend.size} novos ou alterados para baixar."
+  inicio = Time.now
+  baixados = 0
+  pend.each_with_index do |loc, i|
+    if baixados >= GRALHA_MAX || (Time.now - inicio) / 60.0 > GRALHA_MINUTOS
+      log "  limite desta rodada atingido; o resto fica para a próxima (#{pend.size - i} pendentes)."
+      break
+    end
+    begin
+      html = gralha_get(loc)
+      cache[loc] = { "lastmod" => mapa[loc], "p" => html ? gralha_ler_imovel(html, loc[/-(\d+)$/, 1].to_s) : nil }
+    rescue StandardError => e
+      log "  falhou #{loc}: #{e.message[0, 80]}"
+    end
+    baixados += 1
+    log "  #{baixados}/#{pend.size} baixados" if (baixados % 100).zero?
+    File.write(cache_arq, JSON.generate(cache)) if (baixados % 200).zero?
+    sleep GRALHA_PAUSA
+  end
+  File.write(cache_arq, JSON.generate(cache))
+  meus = JSON.parse(File.read("dados/meus-imoveis.json", encoding: "UTF-8"))
+  meus_por_ref = meus.map { |p| [p["ref"].to_s, p] }.to_h
+  lista = []
+  vistos = {}
+  cache.each do |loc, c|
+    p = c["p"]
+    next unless p && %w[venda lancamento].include?(p["finalidade"]) && p["status"] != "inativo"
+    next if p["ref"].empty? || p["tipo"].empty? || p["cidade"].empty? || p["bairro"].empty? || vistos[p["ref"]]
+    p = p.dup
+    vistos[p["ref"]] = true
+    p["lancamento"] = p["finalidade"] == "lancamento"
+    p["meu"] = meus_por_ref.key?(p["ref"])
+    p["gralha_url"] = loc
+    local = "img/imoveis/#{p['ref']}.jpg"
+    p["capa"] = File.exist?(local) ? local : ((p["fotos"][0] || {})["g"] || "img/sem-foto.svg")
+    lista << p
+  end
+  # os imóveis da Jana entram sempre, mesmo que ainda não tenham sido baixados do site da Gralha
+  meus.each { |p| lista << p.merge("meu" => true) unless vistos[p["ref"].to_s] }
+  lista
 end
 
 # ---------------------------------------------------------------- campos do Vista
@@ -182,12 +342,14 @@ if ARGS.include?("--campos")
 end
 
 usar_vista = !ARGS.include?("--local") && ((!CHAVE.empty? && !URL_VISTA.empty?) || ARGS.include?("--teste"))
-LISTA = usar_vista ? carregar_vista : carregar_local
+usar_gralha = !usar_vista && !ARGS.include?("--local")
+LISTA = usar_vista ? carregar_vista : (usar_gralha ? carregar_gralha : carregar_local)
+usar_vista ||= usar_gralha # daqui para baixo, as duas fontes externas seguem as mesmas regras
 
-# Proteção: se o Vista devolver muito menos imóveis que da última vez, não mexe no site
+# Proteção: se a fonte devolver muito menos imóveis que da última vez, não mexe no site
 total_ant = File.exist?("dados/ultimo-total.txt") ? File.read("dados/ultimo-total.txt").to_i : 0
 if usar_vista && !ARGS.include?("--teste") && total_ant > 100 && LISTA.size < total_ant * 0.5
-  abort "PARADO: o Vista devolveu #{LISTA.size} imóveis, mas da última vez eram #{total_ant}. O site não foi alterado."
+  abort "PARADO: a pauta veio com #{LISTA.size} imóveis, mas da última vez eram #{total_ant}. O site não foi alterado."
 end
 abort "PARADO: nenhum imóvel encontrado. O site não foi alterado." if LISTA.empty?
 
