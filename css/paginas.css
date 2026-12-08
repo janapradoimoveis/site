@@ -1,8 +1,8 @@
 /* Estilo das páginas internas (blog, política, termos) — mesmo visual da página inicial */
 :root{
-  --navy:#133B59; --navy-2:#0B2740; --gold:#3F9AA0; --gold-2:#2F858B; --aqua:#85CED1;
+  --navy:#0B2233; --navy-2:#133B59; --gold:#3F9AA0; --gold-2:#2F858B; --aqua:#85CED1;
   --cream:#F4EFE6; --paper:#F3F4F6; --ink:#1B1B1B; --muted:#6B7280;
-  --radius:14px; --shadow:0 10px 30px rgba(19,59,89,.18);
+  --radius:14px; --shadow:0 10px 30px rgba(11,34,51,.18);
   --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
   --text:"EB Garamond", Georgia, serif;
 }
@@ -24,7 +24,7 @@ nav.menu a:hover::after,nav.menu a.on::after{transform:scaleX(1)}
 .burger{display:none;background:none;border:0;color:var(--cream);font-size:30px;cursor:pointer}
 
 /* Topo da página */
-.page-hero{background:radial-gradient(circle at 80% 0%,#1D4C70,var(--navy) 60%);color:var(--cream);padding:70px 0 60px}
+.page-hero{background:radial-gradient(circle at 80% 0%,#163A55,var(--navy) 60%);color:var(--cream);padding:70px 0 60px}
 .eyebrow{font-family:var(--serif);letter-spacing:.28em;text-transform:uppercase;font-size:14px;color:var(--gold)}
 .page-hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.6vw,62px);line-height:1.08;margin:14px 0 12px;max-width:900px}
 .page-hero p{color:#D8D2C6;max-width:720px;font-size:20px}
@@ -153,7 +153,7 @@ footer .legal a:hover{color:var(--gold)}
 .imv-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start}
 .g-main{position:relative;border-radius:var(--radius);overflow:hidden;background:#111;aspect-ratio:4/3;box-shadow:var(--shadow)}
 .g-main img{width:100%;height:100%;object-fit:cover}
-.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(19,59,89,.7);color:#fff;font-size:26px;cursor:pointer}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(11,34,51,.7);color:#fff;font-size:26px;cursor:pointer}
 .gnav:hover{background:var(--gold-2)}
 .gnav.p{left:14px}.gnav.n{right:14px}
 .gcount{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;padding:3px 12px;border-radius:20px}
