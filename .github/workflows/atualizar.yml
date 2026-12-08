@@ -1,7 +1,7 @@
-# Atualiza o site todo dia com os imóveis do Vista e publica no GitHub Pages.
-# Segredos necessários (Settings → Secrets and variables → Actions):
-#   VISTA_CHAVE = chave da API do Vista (liberada pela Gralha)
-#   VISTA_URL   = endereço da API (ex.: https://gralhaim-rest.vistahost.com.br)
+# Atualiza o site todo dia com a pauta da Gralha e publica no GitHub Pages.
+# Fonte: site público da Gralha (www.gralhaimoveis.com.br), por orientação da TI da Gralha (sem API do Vista).
+# Só baixa as páginas de imóvel novas ou alteradas; o que já foi lido fica guardado no cache do GitHub.
+# (Se um dia a Gralha liberar a API do Vista, basta criar os segredos VISTA_CHAVE e VISTA_URL.)
 name: Atualizar imóveis e publicar
 
 on:
@@ -34,12 +34,32 @@ jobs:
         with:
           ruby-version: "3.3"
 
-      - name: Ler o Vista e montar as páginas
+      - name: Recuperar o que já foi lido da Gralha
+        uses: actions/cache/restore@v4
+        with:
+          path: /home/runner/gralha/cache-gralha.json
+          key: gralha-${{ github.run_id }}
+          restore-keys: gralha-
+
+      - name: Ler a pauta e montar as páginas
         env:
           VISTA_CHAVE: ${{ secrets.VISTA_CHAVE }}
           VISTA_URL: ${{ secrets.VISTA_URL }}
+          GRALHA_PAUSA: "1"
+          GRALHA_CACHE: /home/runner/gralha/cache-gralha.json
+          GRALHA_MAX: "7000"
+          GRALHA_MINUTOS: "220"
           LANG: C.UTF-8
-        run: ruby -E UTF-8 atualizar.rb
+        run: |
+          mkdir -p /home/runner/gralha
+          ruby -E UTF-8 atualizar.rb
+
+      - name: Guardar o que foi lido da Gralha
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: /home/runner/gralha/cache-gralha.json
+          key: gralha-${{ github.run_id }}
 
       - name: Guardar as mudanças
         run: |
@@ -47,6 +67,7 @@ jobs:
           git config user.email "atualizador@users.noreply.github.com"
           git add -A
           git diff --cached --quiet || git commit -m "Imóveis atualizados em $(date +'%d/%m/%Y')"
+          git pull --rebase -X theirs origin main || true
           git push
 
       - uses: actions/configure-pages@v5
