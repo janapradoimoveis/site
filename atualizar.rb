@@ -621,7 +621,8 @@ escrever("imoveis.js", "// GERADO AUTOMATICAMENTE por atualizar.rb em #{resumo['
 
 # ---------------------------------------------------------------- sitemap
 fixas = %w[busca.html bairros.html blog.html blog-como-comprar-imovel-em-florianopolis.html blog-melhores-bairros-para-morar-em-florianopolis.html
-           blog-financiamento-imobiliario-e-fgts.html politica-de-privacidade.html termos-de-uso.html]
+           blog-financiamento-imobiliario-e-fgts.html blog-comprar-imovel-na-planta-em-florianopolis.html
+           blog-custos-para-comprar-imovel-itbi-escritura-registro.html politica-de-privacidade.html termos-de-uso.html]
 urls = ["  <url><loc>#{DOMINIO}/</loc><lastmod>#{HOJE}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>"]
 fixas.each { |a| urls << "  <url><loc>#{DOMINIO}/#{a}</loc><priority>#{a.start_with?('blog', 'politica', 'termos') ? '0.4' : '0.8'}</priority></url>" }
 gerados_b.each { |a| urls << "  <url><loc>#{DOMINIO}/#{a}</loc><lastmod>#{HOJE}</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>" }
