@@ -1,8 +1,8 @@
 /* Estilo das páginas internas (blog, política, termos) — mesmo visual da página inicial */
 :root{
-  --navy:#0D1B2A; --navy-2:#13263A; --gold:#C9A25E; --gold-2:#B98A41;
+  --navy:#133B59; --navy-2:#0B2740; --gold:#3F9AA0; --gold-2:#2F858B; --aqua:#85CED1;
   --cream:#F4EFE6; --paper:#F3F4F6; --ink:#1B1B1B; --muted:#6B7280;
-  --radius:14px; --shadow:0 10px 30px rgba(13,27,42,.18);
+  --radius:14px; --shadow:0 10px 30px rgba(19,59,89,.18);
   --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
   --text:"EB Garamond", Georgia, serif;
 }
@@ -24,7 +24,7 @@ nav.menu a:hover::after,nav.menu a.on::after{transform:scaleX(1)}
 .burger{display:none;background:none;border:0;color:var(--cream);font-size:30px;cursor:pointer}
 
 /* Topo da página */
-.page-hero{background:radial-gradient(circle at 80% 0%,#1E3550,var(--navy) 60%);color:var(--cream);padding:70px 0 60px}
+.page-hero{background:radial-gradient(circle at 80% 0%,#1D4C70,var(--navy) 60%);color:var(--cream);padding:70px 0 60px}
 .eyebrow{font-family:var(--serif);letter-spacing:.28em;text-transform:uppercase;font-size:14px;color:var(--gold)}
 .page-hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.6vw,62px);line-height:1.08;margin:14px 0 12px;max-width:900px}
 .page-hero p{color:#D8D2C6;max-width:720px;font-size:20px}
@@ -81,6 +81,8 @@ footer .row1{display:flex;justify-content:space-between;align-items:center;paddi
 footer .row1 img{height:90px}
 footer nav{display:flex;gap:28px;font-family:var(--serif);font-size:18px;color:var(--cream);flex-wrap:wrap}
 footer nav a:hover{color:var(--gold)}
+footer nav a.ig svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;vertical-align:-4px}
+footer nav a.ig:hover{color:var(--gold)}
 footer .legal{margin-top:24px;font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer .legal a{color:var(--cream)}
 footer .legal a:hover{color:var(--gold)}
@@ -151,7 +153,7 @@ footer .legal a:hover{color:var(--gold)}
 .imv-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start}
 .g-main{position:relative;border-radius:var(--radius);overflow:hidden;background:#111;aspect-ratio:4/3;box-shadow:var(--shadow)}
 .g-main img{width:100%;height:100%;object-fit:cover}
-.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(13,27,42,.7);color:#fff;font-size:26px;cursor:pointer}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(19,59,89,.7);color:#fff;font-size:26px;cursor:pointer}
 .gnav:hover{background:var(--gold-2)}
 .gnav.p{left:14px}.gnav.n{right:14px}
 .gcount{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;padding:3px 12px;border-radius:20px}
@@ -195,3 +197,22 @@ footer .legal a:hover{color:var(--gold)}
 .vazio{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted)}
 @media (max-width:1000px){.filtros{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.filtros{grid-template-columns:1fr 1fr;padding:14px}}
+
+/* Marca */
+.logo{display:inline-flex;align-items:center;gap:14px;color:var(--cream);line-height:1}
+.logo .simb{width:52px;height:52px;color:var(--aqua);flex:none}
+.logo b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:24px;letter-spacing:.2em;white-space:nowrap}
+.logo small{display:flex;align-items:center;gap:9px;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:11.5px;letter-spacing:.42em;color:var(--aqua);margin-top:8px}
+.logo small::before,.logo small::after{content:"";flex:1;height:1px;background:currentColor;opacity:.7}
+.logo.v{flex-direction:column;text-align:center;gap:12px}
+.logo.v .simb{width:78px;height:78px}
+.logo.v b{font-size:30px}
+.portrait .ph .logo.v .simb{width:120px;height:120px}
+.portrait .ph .logo.v b{font-size:36px}
+.portrait .ph .logo.v small{font-size:14px}
+.hero .eyebrow,.hero h1 em,.hero-stats div b,.portrait .nums b,.arrow{color:var(--aqua)}
+nav.menu a::after{background:var(--aqua)}
+footer nav a:hover,footer .legal a:hover,footer nav a.ig:hover{color:var(--aqua)}
+.btn-gold{background:var(--aqua)!important;color:var(--navy)!important}
+.btn-gold:hover{background:#A9DEE0!important}
+@media(max-width:760px){.logo .simb{width:40px;height:40px}.logo b{font-size:17px;letter-spacing:.16em}.logo small{font-size:10px}.logo.v b{font-size:24px}}
