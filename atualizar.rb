@@ -370,7 +370,7 @@ paginas_b.each do |(bairro, cidade), ps|
     </head>
     <body>
     <div id="cab"></div>
-    <section class="page-hero bairro-hero" style="background-image:linear-gradient(90deg,rgba(19,59,89,.94),rgba(19,59,89,.72)),url('#{h(ps.first['capa'])}')">
+    <section class="page-hero bairro-hero" style="background-image:linear-gradient(90deg,rgba(11,34,51,.94),rgba(11,34,51,.72)),url('#{h(ps.first['capa'])}')">
       <div class="wrap">
         <p class="crumbs"><a href="index.html">Início</a> › <a href="bairros.html">Bairros</a> › #{h(bairro)}</p>
         <p class="eyebrow">#{h(cidade)} · SC</p>
